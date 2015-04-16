@@ -11,16 +11,16 @@ The following details the steps involved to enable collection of JMX data from a
 - Add the JMX port of the new Java process to the BCPC Hadoop cookbook default attribute file using the following convention.
 
 ``` 
-default["bcpc"]["hadoop"][â€process"]["jmx"]["portâ€]
+default["bcpc"]["hadoop"]["process"]["jmx"]["port"]
 ```
 where "process" uniquely identifies the new process added to the cluster. 
 - Add a new query to the `` bcpc_jmxtrans `` cookbook default attribute file. This will be used to generate the JSON file required for **JMXtrans** to retrieve data from the Java process JMX mbeans and send it to **Graphite** for storage.
 
 ```
 {
-     'obj' => â€œ  ",
-     'result_alias' => â€œ",
-     'attr' => [ â€attr1", ...
+     'obj' => "",
+     'result_alias' => "",
+     'attr' => [ "attr1", ...
                     ]
   },...]
 ```
@@ -31,10 +31,10 @@ where "process" uniquely identifies the new process added to the cluster.
 "jmxtrans":  {
       "servers":  [
                  {
-                    "type": â€process",
-                    "service": â€process-service-nameâ€
-                    "service_cmd": â€string to identify service PIDâ€
-                 }, â€¦
+                    "type": 'process',
+                    "service": 'process-service-name'
+                    "service_cmd": 'string to identify service PID'
+                 }, 
         ]
       }
 ```
@@ -47,21 +47,21 @@ Once these changes are in place along with the new java process installed on the
 
 ```
 default["bcpc"]["hadoop"]["graphite"]["queries"] = {
-  â€™*process*' => [               
+  'process' => [               
     {
       'type'  => "jmx",
       'query' => "memory.NonHeapMemoryUsage_committed",
       'key'   => "hbasenonheapmem",
       'trigger_val' => "max(61,0)",
       'trigger_cond' => "=0",
-      'trigger_name' => "HBaseMasterAvailabilityâ€,
-      â€˜trigger_enableâ€™ => 0,
-      â€˜trigger_depâ€™ => [] 
+      'trigger_name' => "HBaseMasterAvailability',
+      'trigger_enable' => 0,
+      'trigger_dep' => [] 
       'history_days' => 2,
       'trend_days' => 30
-    }, â€¦
+    },
 ],
-â€¦ }
+ }
 ```
 `` process `` is the string which uniquely identifies the java process. This will be used to create the `` host `` in Zabbix.
 
