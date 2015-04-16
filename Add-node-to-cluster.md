@@ -1,8 +1,14 @@
 Once a test [BACH](https://github.com/bloomberg/chef-bach) cluster is up and running users can manually add new nodes to the cluster by following these steps.
 
 - On the hypervisor host run **only** the function `` create_cluster_VMs `` in `` vbox_create.sh `` script file with these changes.
-- Update the for look in the function to include the new node names. For e.g. if bcpc-vm4 need to be added to the cluster as a new node change the for loop to
-  `` for vm in bcpc-vm4; do ... `` from `` for vm in bcpc-vm1 bcpc-vm2 bcpc-vm3; do ``
+- Update the for look in the function to include the new node names. For e.g. if bcpc-vm4 need to be added to the cluster as a new node change the ``for`` loop to
+``` 
+for vm in bcpc-vm4; do ... 
+``` 
+which is originally coded as 
+``` 
+for vm in bcpc-vm1 bcpc-vm2 bcpc-vm3; do 
+```
 - Comment the following lines at the end of `` vbox_create.sh `` script.
 ```
 ...
