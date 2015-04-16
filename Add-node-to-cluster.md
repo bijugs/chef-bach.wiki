@@ -7,7 +7,7 @@ for vm in bcpc-vm4; do ...
 ``` 
 which is originally coded as 
 ``` 
-for vm in bcpc-vm1 bcpc-vm2 bcpc-vm3; do 
+for vm in bcpc-vm1 bcpc-vm2 bcpc-vm3; do ...
 ```
 - Comment the following lines at the end of `` vbox_create.sh `` script.
 ```
