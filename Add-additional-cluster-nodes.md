@@ -1,4 +1,4 @@
-By default [Chef-BCPC](https://github.com/bloomberg/chef-bcpc/tree/hadoop_hortonworks) brings up a three node cluster with two hadoop head (master) nodes and  one data (slave) node. If an user wants to bring up additional nodes during cluster creation the following are the steps. Changes shown are to add an additional node (bcpc-vm4) to the cluster.
+By default [Chef-Bach](https://github.com/bloomberg/chef-bach) brings up a three node cluster with two hadoop head (master) nodes and  one data (slave) node. If an user wants to bring up additional nodes during cluster creation the following are the steps. Changes shown are to add an additional node (bcpc-vm4) to the cluster.
 - Modify vbox create.sh shell script function create cluster VMs to create additional VMs
 ```
  for vm in bcpc-vm1 bcpc-vm2 bcpc-vm3 bcpc-vm4; do
