@@ -1,4 +1,4 @@
-Once a test [BCPC](https://github.com/bloomberg/chef-bcpc/tree/hadoop_hortonworks) cluster is up and running users can manually add new nodes to the cluster by following these steps.
+Once a test [BACH](https://github.com/bloomberg/chef-bach) cluster is up and running users can manually add new nodes to the cluster by following these steps.
 
 - On the hypervisor host run **only** the function `` create_cluster_VMs `` in `` vbox_create.sh `` script file with these changes.
   - Update the for look in the function to include the new node names. For e.g. if bcpc-vm4 need to be added to the cluster as a new node change the for loop to
@@ -28,4 +28,3 @@ NIC 1:           MAC: 0800276DB8F7, Attachment: Host-only Interface 'vboxnet0', 
 `` cluster-assign-roles.sh Test-Laptop hadoop bcpc-vm4 ``
 
 This will get a new VM node added to the cluster. 
-
